@@ -15,6 +15,8 @@ export interface CompatRow {
 }
 
 const tested = "15.8.2 (24H232), 26.7.2 (25G332)";
+/** Short form for summaries, e.g. on the download page. */
+export const testedMacOSShort = "macOS 15 and macOS 26";
 const backForwardNote =
   "macOS doesn't reliably report whether Back/Forward is available until the menu is opened, and pressing it was unreliable in tests.";
 
@@ -33,6 +35,8 @@ export const compatibility: CompatRow[] = [
   { app: "Finder", action: "Back", status: "dropped", macOS: tested, appVersion: "15.5 / 26.4", note: backForwardNote },
   { app: "Finder", action: "Forward", status: "dropped", macOS: tested, appVersion: "15.5 / 26.4", note: backForwardNote },
 ];
+
+export const supportedApps = [...new Set(compatibility.filter((r) => r.status !== "dropped").map((r) => r.app))];
 
 export const anyVerified = compatibility.some((r) => r.status === "verified" || r.status === "limited");
 export const anyAutomated = compatibility.some((r) => r.status === "automated");

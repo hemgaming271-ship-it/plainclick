@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { FilmCard } from "@/components/FilmCard";
 import { LogoMark } from "@/components/Logo";
-import { ButtonLink, Container, Eyebrow } from "@/components/ui";
+import { ButtonLink, Container, Eyebrow, FirstLaunchLink, trialHref } from "@/components/ui";
 import { compatibility } from "@/lib/compatibility";
 import { dodoBuyUrl } from "@/lib/dodoLink";
 import { site } from "@/lib/site";
@@ -117,16 +117,26 @@ export default function Home() {
             <p className="mx-auto mt-5 max-w-2xl text-[19px] leading-relaxed text-muted sm:text-[22px]">
               The commands you use every day, as plain labelled buttons in a small panel beside your Mac apps. One shortcut away.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-              {site.checkoutEnabled ? (
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
+              {site.releaseAvailable ? (
+                <>
+                  <ButtonLink href={trialHref} size="lg">Start 7-day free trial</ButtonLink>
+                  {site.checkoutEnabled && (
+                    <ButtonLink href={buyHref()} size="lg" variant="secondary">Buy · {price}</ButtonLink>
+                  )}
+                </>
+              ) : site.checkoutEnabled ? (
                 <ButtonLink href={buyHref()} size="lg">Buy PlainClick · {price}</ButtonLink>
               ) : (
                 <ButtonLink href="#film" size="lg">Watch the film</ButtonLink>
               )}
+            </div>
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-6">
+              {site.releaseAvailable && <FirstLaunchLink />}
               <ButtonLink href="/how-it-works" variant="link">See how it works</ButtonLink>
             </div>
-            <p className="mt-4 text-[13px] text-muted">
-              {price} one time · 7-day free trial · 14-day refund · macOS 14 or later · Apple silicon and Intel
+            <p className="mt-2 text-[13px] text-muted">
+              Trial needs no payment or licence key · then {price} one time · 14-day refund · macOS 14 or later · Apple silicon and Intel
             </p>
           </div>
         </Container>
@@ -279,7 +289,7 @@ export default function Home() {
               ["Runs on your Mac", "It reads only the menu commands of supported apps, locally. Documents, screen contents and browsing history never leave your Mac."],
               ["One clear permission", "Accessibility, asked only when you turn on app control, with an explanation first. Revoke it any time."],
               ["No system changes", "No admin password, no code injection, no changes to system files, and you never turn off Gatekeeper or SIP."],
-              ["No tracking", "No analytics and no ads in the app. Licensing sends only your key and your Mac's model name."],
+              ["No tracking", "No analytics, ads or crash uploads. Nothing about what you click is sent anywhere. The free trial sends nothing at all."],
             ].map(([t, b]) => (
               <div key={t} className="reveal rounded-3xl bg-surface p-6">
                 <h3 className="text-[19px] font-semibold">{t}</h3>
@@ -290,18 +300,30 @@ export default function Home() {
           <div className="reveal mt-10 grid overflow-hidden rounded-[28px] border border-line md:grid-cols-2">
             <div className="bg-card p-7 sm:p-9">
               <h3 className="text-[21px] font-semibold">What leaves your Mac</h3>
-              <p className="mt-1 text-[15px] text-muted">Only when you activate or the app checks your licence.</p>
-              <ul className="mt-5 space-y-3 text-[15px]">
+              <p className="mt-1 text-[15px] text-muted">Only for licensing and update checks.</p>
+              <h4 className="mt-5 text-[15px] font-semibold">Licensing, after you enter a key → Dodo Payments</h4>
+              <ul className="mt-2 space-y-3 text-[15px]">
                 {[
-                  "Your licence key",
-                  "Your Mac's model identifier, like “Mac14,2” (not its name or serial number)",
-                  "Sent to Dodo Payments, which sells PlainClick and checks licences",
+                  "Your licence key and your Mac's model identifier, like “Mac14,2” (not its name or serial number)",
+                  "Sent when you activate or deactivate, and when PlainClick confirms the licence: at launch, every few hours and after waking, while you're online",
                 ].map((x) => (
                   <li key={x} className="flex gap-3">
                     <span className="mt-0.5 text-link" aria-hidden="true">→</span> {x}
                   </li>
                 ))}
               </ul>
+              <h4 className="mt-5 text-[15px] font-semibold">Update checks, if you allow them → GitHub</h4>
+              <ul className="mt-2 space-y-3 text-[15px]">
+                {[
+                  "Only when you choose Check for Updates… or allow automatic checks (PlainClick asks first)",
+                  "The request carries the app's name and version, like “PlainClick/1.0.0”, and your preferred languages",
+                ].map((x) => (
+                  <li key={x} className="flex gap-3">
+                    <span className="mt-0.5 text-link" aria-hidden="true">→</span> {x}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-[13px] text-muted">Like any web request, Dodo and GitHub also see your IP address.</p>
             </div>
             <div className="border-t border-line bg-surface p-7 sm:p-9 md:border-l md:border-t-0">
               <h3 className="text-[21px] font-semibold">What never leaves your Mac</h3>
@@ -339,15 +361,17 @@ export default function Home() {
               <p className="mt-4 max-w-md text-[17px] leading-relaxed">
                 A perpetual personal licence for PlainClick v1 and every 1.x update, on up to two Macs you own. No subscription.
               </p>
-              <div className="mt-7">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                {site.releaseAvailable && <ButtonLink href={trialHref} size="lg">Start 7-day free trial</ButtonLink>}
                 {site.checkoutEnabled ? (
-                  <ButtonLink href={buyHref()} size="lg">Buy PlainClick · {price}</ButtonLink>
+                  <ButtonLink href={buyHref()} size="lg" variant={site.releaseAvailable ? "secondary" : "primary"}>Buy PlainClick · {price}</ButtonLink>
                 ) : (
                   <span className="inline-flex min-h-11 items-center rounded-full bg-surface px-6 py-3 text-[17px] font-semibold text-muted">
                     Checkout opens at launch
                   </span>
                 )}
               </div>
+              {site.releaseAvailable && <FirstLaunchLink className="mt-2" />}
               <p className="mt-3 text-[13px] text-muted">
                 Price in US dollars, before tax. Checkout shows the final total. Your licence key arrives by email right after you pay.
               </p>
@@ -397,12 +421,20 @@ export default function Home() {
           <h2 className="mt-6 text-[44px] font-bold tracking-[-0.03em] sm:text-[64px]">Click with confidence.</h2>
           <p className="mx-auto mt-3 max-w-xl text-[19px] text-muted sm:text-[22px]">Plain words on every button, right beside the app you&apos;re using.</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            {site.checkoutEnabled ? (
+            {site.releaseAvailable ? (
+              <>
+                <ButtonLink href={trialHref} size="lg">Start 7-day free trial</ButtonLink>
+                {site.checkoutEnabled && <ButtonLink href={buyHref()} size="lg" variant="secondary">Buy · {price}</ButtonLink>}
+              </>
+            ) : site.checkoutEnabled ? (
               <ButtonLink href={buyHref()} size="lg">Buy PlainClick · {price}</ButtonLink>
             ) : (
               <ButtonLink href="/pricing" size="lg">See pricing</ButtonLink>
             )}
-            <ButtonLink href="/download" variant="link">{site.releaseAvailable ? "Have a licence? Download" : "Download & install"}</ButtonLink>
+          </div>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-6">
+            {site.releaseAvailable && <FirstLaunchLink />}
+            <ButtonLink href={site.releaseAvailable ? "/download#activate" : "/download"} variant="link">{site.releaseAvailable ? "Already bought? Activate your licence" : "Download & install"}</ButtonLink>
           </div>
         </Container>
       </section>

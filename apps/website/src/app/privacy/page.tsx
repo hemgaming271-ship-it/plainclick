@@ -14,8 +14,9 @@ export default function Page() {
           <li>PlainClick reads the menu commands of supported apps through macOS Accessibility, so it can press them.</li>
           <li>It does <strong>not</strong> upload screen contents, accessibility trees, window or document names, document text, or browsing history.</li>
           <li>Your settings and pinned actions are stored locally. Your licence is stored in a file on your Mac that only your user account can read.</li>
-          <li>PlainClick checks for updates by downloading a small list of versions from GitHub (where releases are hosted). It asks before checking automatically, and you can check by hand from its menu. The request includes the app version and macOS version, nothing else about you or your Mac.</li>
-          <li>There are no analytics and no automatic crash uploads. If you choose to send a diagnostic report, you&apos;ll see what it contains first, with personal details removed.</li>
+          <li>PlainClick checks for updates by downloading a small list of versions from GitHub (where releases are hosted). It asks before checking automatically, and you can check by hand from its menu. The request carries the app&apos;s name and version (like &ldquo;PlainClick/1.0.0 Sparkle/2.10.1&rdquo;) and your preferred languages, as standard web headers. It doesn&apos;t include your macOS version or anything about how you use PlainClick. Like any download, GitHub sees your IP address.</li>
+          <li>There are no analytics and no automatic crash uploads. An optional local action log for support is off by default and stays on your Mac.</li>
+          <li>During the free trial PlainClick sends nothing about your licence or trial anywhere; the trial is tracked only on your Mac.</li>
         </ul>
         <h2>When you buy</h2>
         <p>
@@ -29,7 +30,9 @@ export default function Page() {
           <p>
             The app sends your licence key and your Mac&apos;s model identifier (like &ldquo;Mac14,2&rdquo;, not your
             computer&apos;s name or serial number) to Dodo Payments, which issues the keys and enforces the two-Mac limit.
-            When online, the app occasionally asks Dodo whether the key is still valid on this Mac.
+            While online, the app asks Dodo whether the key is still valid on this Mac at launch, every few hours and after
+            waking. If it can&apos;t confirm the licence for 30 days, the panel pauses until it can. Dodo sees your IP
+            address with these requests.
           </p>
         ) : (
           <p>
