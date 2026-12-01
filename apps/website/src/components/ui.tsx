@@ -26,6 +26,18 @@ export function ButtonLink({ href, children, variant = "primary", size = "md" }:
   );
 }
 
+/** Download-page anchors shared by every trial / purchase action. */
+export const trialHref = "/download#get";
+export const firstLaunchHref = "/download#first-launch";
+
+export function FirstLaunchLink({ className = "" }: { className?: string }) {
+  return (
+    <Link href={firstLaunchHref} className={`inline-flex min-h-11 items-center gap-1 text-[15px] text-link hover:underline ${className}`}>
+      What to expect on first launch <span aria-hidden="true">›</span>
+    </Link>
+  );
+}
+
 export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">{children}</p>;
 }

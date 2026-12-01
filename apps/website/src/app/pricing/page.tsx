@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import { CheckoutNotice } from "@/components/CheckoutNotice";
-import { ButtonLink, Container, Notice, PageHeader, Prose } from "@/components/ui";
+import { ButtonLink, Container, FirstLaunchLink, Notice, PageHeader, Prose, trialHref } from "@/components/ui";
 import { dodoBuyUrl } from "@/lib/dodoLink";
 import { site } from "@/lib/site";
 
@@ -36,12 +36,17 @@ export default function Page() {
             {site.checkoutEnabled && site.mode === "static" && staticBuyUrl ? (
               // Dodo's hosted checkout. Dodo emails the licence key; nothing is unlocked on our side.
               <div>
-                <a href={staticBuyUrl} className={buyClass} rel="noopener">
-                  Buy PlainClick — US$5.99
-                </a>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a href={staticBuyUrl} className={buyClass} rel="noopener">
+                    Buy PlainClick — US$5.99
+                  </a>
+                  <ButtonLink href={trialHref} size="lg" variant="secondary">Start 7-day free trial</ButtonLink>
+                </div>
                 <p className="mt-2 text-sm text-muted">
                   You&apos;ll pay on Dodo Payments&apos; secure checkout page. Your licence key arrives by email right after.
+                  The trial needs no payment or key: download PlainClick and start using it.
                 </p>
+                <FirstLaunchLink />
               </div>
             ) : site.checkoutEnabled && site.mode === "server" && site.checkoutProvider === "dodo" ? (
               // Plain form POST: works without JavaScript. The server creates a single-use Dodo checkout session.
@@ -56,6 +61,12 @@ export default function Page() {
               </form>
             ) : site.checkoutEnabled && site.mode === "server" ? (
               <CheckoutButton clientToken={site.paddle.clientToken} priceId={site.paddle.priceId} env={site.paddle.env} />
+            ) : site.releaseAvailable ? (
+              <div>
+                <ButtonLink href={trialHref} size="lg">Start 7-day free trial</ButtonLink>
+                <p className="mt-2 text-sm text-muted">The trial needs no payment or licence key.</p>
+                <FirstLaunchLink />
+              </div>
             ) : (
               <>
                 <span className="inline-flex min-h-11 items-center rounded-full bg-surface px-6 py-3 text-[17px] font-semibold text-muted">
